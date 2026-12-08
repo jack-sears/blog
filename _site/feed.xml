@@ -1,11 +1,210 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.3">Jekyll</generator><link href="http://localhost:4000/blog/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blog/" rel="alternate" type="text/html" /><updated>2026-11-26T14:29:15-05:00</updated><id>http://localhost:4000/blog/feed.xml</id><title type="html">Jack’s Blog</title><subtitle>A blog where I post about the projects and ideas I have been working on relating to football analytics.</subtitle><entry><title type="html">FPL GW12: Trends, Underlying Numbers and the Run to Christmas</title><link href="http://localhost:4000/blog/2026/11/26/fpl-gw12.html" rel="alternate" type="text/html" title="FPL GW12: Trends, Underlying Numbers and the Run to Christmas" /><published>2026-11-26T00:00:00-05:00</published><updated>2026-11-26T00:00:00-05:00</updated><id>http://localhost:4000/blog/2026/11/26/fpl-gw12</id><content type="html" xml:base="http://localhost:4000/blog/2026/11/26/fpl-gw12.html">&lt;!-- Intro --&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.3">Jekyll</generator><link href="http://localhost:4000/blog/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blog/" rel="alternate" type="text/html" /><updated>2026-12-08T13:50:04-05:00</updated><id>http://localhost:4000/blog/feed.xml</id><title type="html">Jack’s Blog</title><subtitle>A blog where I post about the projects and ideas I have been working on relating to football analytics.</subtitle><entry><title type="html">OTU 2026: A Story about 323 Shots</title><link href="http://localhost:4000/blog/2026/12/08/otu-2026-season-xg.html" rel="alternate" type="text/html" title="OTU 2026: A Story about 323 Shots" /><published>2026-12-08T00:00:00-05:00</published><updated>2026-12-08T00:00:00-05:00</updated><id>http://localhost:4000/blog/2026/12/08/otu-2026-season-xg</id><content type="html" xml:base="http://localhost:4000/blog/2026/12/08/otu-2026-season-xg.html">&lt;!-- Intro --&gt;
+&lt;p&gt;For the past 2 seasons I have been one of the Assistant Coaches for the Ontario Tech Men’s Varsity Soccer team. It’s been an awesome experience and have learned a lot from some great coaches and people. We finished the 2026 regular season 7-3-2 securing a first round playoff bye. We won our quarter final and ended the season in the semis, with a narrow loss in penalties. We scored 24 goals and conceded 16. Coming off a rebuild year, this was a successful season, however in a competitive environment like the OUA, you must always look for ways to build and improve. I manually tagged every shot from this year, 323 of them, and ran them through my own expected goals (xG) model. We tallied 16.87 xG to our opponent’s 14.10, yet we scored 24. That is 7.1 more goals than our chances were worth.&lt;/p&gt;
+
+&lt;p&gt;So the question for this post is simple: is that sustainable, and if not, what should we change? My short answer is that the defence is in a good place, but the attack has been living on hard shots, and next season there is a big opportunity in chance creation rather than hoping the hard ones keep going in.&lt;/p&gt;
+
+&lt;h2 id=&quot;xg-in-60-seconds&quot;&gt;xG in 60 Seconds&lt;/h2&gt;
+
+&lt;p&gt;Expected goals is the probability that a shot becomes a goal, based on where it was taken and how. A tap-in from 3 yards might be worth 0.6 xG. A 30-yard effort is closer to 0.02. Add up a team’s xG over a game and you get how many goals its chances were “worth”.&lt;/p&gt;
+
+&lt;p&gt;My model is a logistic regression on distance, angle, header or foot, first-time, one-on-one and open goal. It was trained on 28,585 shots from StatsBomb’s open professional data and tested on another 7,147 (Brier score 0.074, AUROC 0.79). Penalties are set to a fixed 0.76. Every OTU shot was tagged by hand from game film using a shot tagging tool I built.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/otu2026/season_xg_map.png&quot; alt=&quot;Season shot map&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Circle size is xG and colour is the outcome. Even before getting into numbers, you can see the left map is spread further from goal than you would like.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-season-in-numbers&quot;&gt;The Season in Numbers&lt;/h2&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt; &lt;/th&gt;
+      &lt;th&gt;OTU&lt;/th&gt;
+      &lt;th&gt;Opponents&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Goals&lt;/td&gt;
+      &lt;td&gt;24&lt;/td&gt;
+      &lt;td&gt;16&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;xG&lt;/td&gt;
+      &lt;td&gt;16.87&lt;/td&gt;
+      &lt;td&gt;14.10&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Shots&lt;/td&gt;
+      &lt;td&gt;172&lt;/td&gt;
+      &lt;td&gt;151&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Non-penalty xG per shot&lt;/td&gt;
+      &lt;td&gt;0.094&lt;/td&gt;
+      &lt;td&gt;0.080&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Big chances (0.25+ xG, no pens)&lt;/td&gt;
+      &lt;td&gt;16&lt;/td&gt;
+      &lt;td&gt;9&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;Replaying every game’s shots at their xG gives us about 19.7 expected points. We took 27. That gap is the whole story of this post.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/otu2026/cumulative_goals_vs_xg.png&quot; alt=&quot;Cumulative goals vs xG&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Solid lines are goals, dashed lines are xG. Our gap opened from game 3, reached about +7 by game 8, and held there for the rest of the season.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-defence-did-its-job&quot;&gt;The Defence Did Its Job&lt;/h2&gt;
+
+&lt;p&gt;The defensive numbers are genuinely good.&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Opponents took 74% of their non-penalty shots from 18 yards or further, and more than half from 25+.&lt;/li&gt;
+  &lt;li&gt;They created 10.0 open-play xG in 14 games, about 0.7 a game.&lt;/li&gt;
+  &lt;li&gt;They had 9 non-penalty big chances all season.&lt;/li&gt;
+  &lt;li&gt;28% of their shots were blocked, compared with 20% of ours.&lt;/li&gt;
+  &lt;li&gt;They got 2 shots from corners all season.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;The xG we did concede was concentrated in a few avoidable moments. Penalties and shots after poor clearances made up 3.6 of opponents’ 14.1 xG, about a quarter, and led to 3 of the 16 goals against.&lt;/p&gt;
+
+&lt;!-- Clip: a sequence where the back line forces a team wide and the shot ends up coming from 25+ yards. --&gt;
+&lt;!--
+&lt;video width=&quot;720&quot; controls playsinline preload=&quot;auto&quot;&gt;
+  &lt;source src=&quot;https://jack-sears.github.io/blog/assets/otu2026/defence_example.mp4&quot; type=&quot;video/mp4&quot;&gt;
+&lt;/video&gt;
+--&gt;
+
+&lt;!-- Clip or screenshot: one of the clearance shots against, to show how fixable these are. --&gt;
+
+&lt;p&gt;It wasn’t airtight every week. Opponents created 1.3+ xG in 6 of the 14 games (Trent, UofT, Laurentian, TMU, Carleton and Queen’s). But overall, if a team is taking most of its shots from 25 yards, we are doing our job.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-attack-lived-on-hard-shots&quot;&gt;The Attack Lived on Hard Shots&lt;/h2&gt;
+
+&lt;p&gt;This is where it gets interesting.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/otu2026/shot_distance.png&quot; alt=&quot;Shot distance by team&quot; /&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;60% of our non-penalty shots came from 18 yards or further.&lt;/li&gt;
+  &lt;li&gt;11 of our 24 goals came from that range, on just 3.3 xG.&lt;/li&gt;
+  &lt;li&gt;From 25+ yards we scored 4 goals from 1.0 xG on 64 shots.&lt;/li&gt;
+  &lt;li&gt;We averaged about 3 shots a game from inside 12 yards. Those 40 shots produced 11 goals.&lt;/li&gt;
+  &lt;li&gt;We finished under 1.0 xG in 8 of our 14 games.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Some of that finishing is real skill, and some of it is the model. It was trained on professional shots, where keepers save more, so it probably underrates finishing at the OUA level a bit. But scoring 11 goals from 3.3 xG of long-range shots is not something to build a season around.&lt;/p&gt;
+
+&lt;!-- Clip: one of the long-range goals. Frame it honestly: a great finish, but a rare one. --&gt;
+
+&lt;h2 id=&quot;set-pieces-carried-part-of-the-load&quot;&gt;Set Pieces Carried Part of the Load&lt;/h2&gt;
+
+&lt;p&gt;I also tagged corners, free kicks and other set pieces.&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Situation&lt;/th&gt;
+      &lt;th&gt;OTU shots&lt;/th&gt;
+      &lt;th&gt;OTU goals (xG)&lt;/th&gt;
+      &lt;th&gt;Opp. shots&lt;/th&gt;
+      &lt;th&gt;Opp. goals (xG)&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Open play&lt;/td&gt;
+      &lt;td&gt;141&lt;/td&gt;
+      &lt;td&gt;17 (12.66)&lt;/td&gt;
+      &lt;td&gt;133&lt;/td&gt;
+      &lt;td&gt;12 (10.01)&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Corners&lt;/td&gt;
+      &lt;td&gt;14&lt;/td&gt;
+      &lt;td&gt;2 (1.86)&lt;/td&gt;
+      &lt;td&gt;2&lt;/td&gt;
+      &lt;td&gt;0 (0.34)&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Free kicks&lt;/td&gt;
+      &lt;td&gt;9&lt;/td&gt;
+      &lt;td&gt;2 (0.12)&lt;/td&gt;
+      &lt;td&gt;8&lt;/td&gt;
+      &lt;td&gt;1 (0.08)&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Other set pieces&lt;/td&gt;
+      &lt;td&gt;6&lt;/td&gt;
+      &lt;td&gt;2 (1.07)&lt;/td&gt;
+      &lt;td&gt;1&lt;/td&gt;
+      &lt;td&gt;0 (0.09)&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Penalties&lt;/td&gt;
+      &lt;td&gt;1&lt;/td&gt;
+      &lt;td&gt;1 (0.76)&lt;/td&gt;
+      &lt;td&gt;3&lt;/td&gt;
+      &lt;td&gt;2 (2.28)&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;7 of our 24 goals came from set pieces. Two of those were free kicks worth 0.12 xG combined, which are great moments but not repeatable ones.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-shots-we-didnt-take&quot;&gt;The Shots We Didn’t Take&lt;/h2&gt;
+
+&lt;p&gt;The numbers tell us where our shots came from. They can’t tell us what else was on when we took them. This is where film helps.&lt;/p&gt;
+
+&lt;!-- Clip: a shot from distance with a teammate open in the box. --&gt;
+
+&lt;!-- Clip: a cut-back that was available but not played. --&gt;
+
+&lt;h3 id=&quot;example-at-laurentian&quot;&gt;Example: at Laurentian&lt;/h3&gt;
+
+&lt;p&gt;The 2-2 draw at Laurentian sums up the season in one game. All four goals came from distance, each worth under 0.04 xG. Laurentian created the game’s only big chance (0.76 xG from 3 yards) and it was blocked. We had none.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/otu2026/laurentian_xg_map.png&quot; alt=&quot;Laurentian shot map&quot; /&gt;&lt;/p&gt;
+
+&lt;!-- Talking points: what did our build-up look like in this game? Where were runners arriving? --&gt;
+
+&lt;h2 id=&quot;ideas-for-next-season&quot;&gt;Ideas for Next Season&lt;/h2&gt;
+
+&lt;!-- Edit these with coaching staff input --&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;Get more bodies in the box.&lt;/strong&gt; Most of our good chances came from inside 12 yards. More runners arriving late gives the ball carrier a better option than shooting from 25.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Cut-backs over early crosses.&lt;/strong&gt; A pull-back to the penalty spot is one of the highest-value passes in the game.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Set a bar for long shots.&lt;/strong&gt; Not “never shoot from distance”, but a shared idea of when a 25-yard shot is a good choice and when it is a wasted possession.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Clean up clearances and penalties.&lt;/strong&gt; A quarter of the xG we conceded came from these. They are the cheapest gains on the defensive side.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Track one number.&lt;/strong&gt; Shots from inside 12 yards per game. We were around 3 this season. Getting that to 4 or 5 would matter more than anything else here.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2 id=&quot;caveats&quot;&gt;Caveats&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;14 games is a small sample. One or two games can swing these numbers a lot.&lt;/li&gt;
+  &lt;li&gt;The model is trained on professional data, so it is likely off for university soccer, especially on finishing and goalkeeping.&lt;/li&gt;
+  &lt;li&gt;Every shot was tagged by hand, so there will be some error in locations and outcomes.&lt;/li&gt;
+  &lt;li&gt;Rebounds count as separate shots, which slightly inflates xG in scrambles.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;whats-next&quot;&gt;What’s Next&lt;/h2&gt;
+
+&lt;p&gt;Next season I want to tag passes and build-up as well as shots, so I can see how we get into good positions and not just where we shoot from. With more data I can also start adjusting the model to the OUA level instead of relying on professional shots.&lt;/p&gt;
+
+&lt;p&gt;If you have any questions or ideas, feel free to reach out.&lt;/p&gt;</content><author><name></name></author><category term="football" /><category term="data" /><category term="xg" /><category term="otu" /><summary type="html">For the past 2 seasons I have been one of the Assistant Coaches for the Ontario Tech Men’s Varsity Soccer team. It’s been an awesome experience and have learned a lot from some great coaches and people. We finished the 2026 regular season 7-3-2 securing a first round playoff bye. We won our quarter final and ended the season in the semis, with a narrow loss in penalties. We scored 24 goals and conceded 16. Coming off a rebuild year, this was a successful season, however in a competitive environment like the OUA, you must always look for ways to build and improve. I manually tagged every shot from this year, 323 of them, and ran them through my own expected goals (xG) model. We tallied 16.87 xG to our opponent’s 14.10, yet we scored 24. That is 7.1 more goals than our chances were worth.</summary></entry><entry><title type="html">FPL GW12: Trends, Underlying Numbers and the Run to Christmas</title><link href="http://localhost:4000/blog/2026/11/26/fpl-gw12.html" rel="alternate" type="text/html" title="FPL GW12: Trends, Underlying Numbers and the Run to Christmas" /><published>2026-11-26T00:00:00-05:00</published><updated>2026-11-26T00:00:00-05:00</updated><id>http://localhost:4000/blog/2026/11/26/fpl-gw12</id><content type="html" xml:base="http://localhost:4000/blog/2026/11/26/fpl-gw12.html">&lt;!-- Intro --&gt;
 &lt;p&gt;A quick look at last week before we get into the good stuff.&lt;/p&gt;
 
-&lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/fplgw12/gw12points.png&quot; alt=&quot;points&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/fplgw12/fplgw11points.png&quot; alt=&quot;points&quot; /&gt;&lt;/p&gt;
 
 &lt;p&gt;44 points was all it took to get a slight green arrow and move up to just shy of the top 100k. I felt good with moving some money out of the midfield with Ndiaye and an added bonus with the Rudoni 10 pointer (should have taken my own advice and captained whoever plays palace). Ajer wouldn’t have started for me so although he hauled I am still happy with the Vuskovic transfer, especially longterm, but it did feel a bit unlucky that my double brighton cleansheet was wiped with less than 5 minutes to go vs Hull. Starting Kinsky to diversify into Spurs’ good fixture was one of my biggest headaches but I ultimately backed Ispwich over Hull attack, oh well. Gvardiol getting benched was easily the most frustrating part of the week and I should’ve transferred him as he has become quite the problem and there are simply better options.&lt;/p&gt;
 
-&lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/fplgw12/gw12team.png&quot; alt=&quot;team&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/fplgw12/fpl12team.png&quot; alt=&quot;team&quot; /&gt;&lt;/p&gt;
 
 &lt;p&gt;Looking at how my team is lining up this week, I am happy with everything, just need to address the Gvardiol situation. 4 free transfers.&lt;/p&gt;
 

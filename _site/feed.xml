@@ -1,17 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.3">Jekyll</generator><link href="http://localhost:4000/blog/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blog/" rel="alternate" type="text/html" /><updated>2026-12-08T13:50:04-05:00</updated><id>http://localhost:4000/blog/feed.xml</id><title type="html">Jack’s Blog</title><subtitle>A blog where I post about the projects and ideas I have been working on relating to football analytics.</subtitle><entry><title type="html">OTU 2026: A Story about 323 Shots</title><link href="http://localhost:4000/blog/2026/12/08/otu-2026-season-xg.html" rel="alternate" type="text/html" title="OTU 2026: A Story about 323 Shots" /><published>2026-12-08T00:00:00-05:00</published><updated>2026-12-08T00:00:00-05:00</updated><id>http://localhost:4000/blog/2026/12/08/otu-2026-season-xg</id><content type="html" xml:base="http://localhost:4000/blog/2026/12/08/otu-2026-season-xg.html">&lt;!-- Intro --&gt;
-&lt;p&gt;For the past 2 seasons I have been one of the Assistant Coaches for the Ontario Tech Men’s Varsity Soccer team. It’s been an awesome experience and have learned a lot from some great coaches and people. We finished the 2026 regular season 7-3-2 securing a first round playoff bye. We won our quarter final and ended the season in the semis, with a narrow loss in penalties. We scored 24 goals and conceded 16. Coming off a rebuild year, this was a successful season, however in a competitive environment like the OUA, you must always look for ways to build and improve. I manually tagged every shot from this year, 323 of them, and ran them through my own expected goals (xG) model. We tallied 16.87 xG to our opponent’s 14.10, yet we scored 24. That is 7.1 more goals than our chances were worth.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.3">Jekyll</generator><link href="http://localhost:4000/blog/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blog/" rel="alternate" type="text/html" /><updated>2026-12-12T16:58:00-05:00</updated><id>http://localhost:4000/blog/feed.xml</id><title type="html">Jack’s Blog</title><subtitle>A blog where I post about the projects and ideas I have been working on relating to football analytics.</subtitle><entry><title type="html">OTU 2026: A Season Review by xG</title><link href="http://localhost:4000/blog/2026/12/12/otu-2026-season-xg.html" rel="alternate" type="text/html" title="OTU 2026: A Season Review by xG" /><published>2026-12-12T00:00:00-05:00</published><updated>2026-12-12T00:00:00-05:00</updated><id>http://localhost:4000/blog/2026/12/12/otu-2026-season-xg</id><content type="html" xml:base="http://localhost:4000/blog/2026/12/12/otu-2026-season-xg.html">&lt;!-- Intro --&gt;
+&lt;p&gt;For the past 2 seasons I have been one of the Assistant Coaches for the Ontario Tech Men’s Varsity Soccer team. It’s been an awesome experience and I have learned a lot from some great coaches and people. We finished the 2026 regular season 7-3-2 securing a first round playoff bye. We won our quarter final and ended the season in the semis, with a narrow loss in penalties. We scored 24 goals and conceded 16. Coming off a rebuild year, this was a successful season, however in a competitive environment like the OUA, you must always look for ways to build and improve. I manually tagged every shot from this year, 323 of them, and ran them through my own expected goals (xG) model. We tallied 16.87 xG to our opponent’s 14.10, yet we scored 24. That is 7.1 more goals than our chances were worth.&lt;/p&gt;
 
-&lt;p&gt;So the question for this post is simple: is that sustainable, and if not, what should we change? My short answer is that the defence is in a good place, but the attack has been living on hard shots, and next season there is a big opportunity in chance creation rather than hoping the hard ones keep going in.&lt;/p&gt;
-
+&lt;p&gt;So the question for this post is simple: is that sustainable, and if not, what should we change? My short answer is that the defence is in a good place, but the attack has been living on hard shots, and next season there is a big opportunity in chance creation.&lt;/p&gt;
 &lt;h2 id=&quot;xg-in-60-seconds&quot;&gt;xG in 60 Seconds&lt;/h2&gt;
 
-&lt;p&gt;Expected goals is the probability that a shot becomes a goal, based on where it was taken and how. A tap-in from 3 yards might be worth 0.6 xG. A 30-yard effort is closer to 0.02. Add up a team’s xG over a game and you get how many goals its chances were “worth”.&lt;/p&gt;
+&lt;p&gt;Expected goals is the probability that a shot becomes a goal, based on where it was taken and how. A tap-in from 3 yards might be worth 0.8 xG (80% chance a goal occurs). A 30-yard effort is closer to 0.02. Add up a team’s xG over a game and you get how many goals its chances were “worth”.&lt;/p&gt;
 
-&lt;p&gt;My model is a logistic regression on distance, angle, header or foot, first-time, one-on-one and open goal. It was trained on 28,585 shots from StatsBomb’s open professional data and tested on another 7,147 (Brier score 0.074, AUROC 0.79). Penalties are set to a fixed 0.76. Every OTU shot was tagged by hand from game film using a shot tagging tool I built.&lt;/p&gt;
+&lt;p&gt;My model is a logistic regression trained on distance, angle, header or foot, first-time, one-on-one, and open goal. It was trained on 28,585 shots from StatsBomb’s open professional data and tested on another 7,147 (Brier score 0.074, AUROC 0.79). Penalties are set to a fixed 0.76. Every OTU shot was tagged by hand from game film using a shot tagging tool I built.&lt;/p&gt;
 
 &lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/otu2026/season_xg_map.png&quot; alt=&quot;Season shot map&quot; /&gt;&lt;/p&gt;
 
-&lt;p&gt;Circle size is xG and colour is the outcome. Even before getting into numbers, you can see the left map is spread further from goal than you would like.&lt;/p&gt;
+&lt;p&gt;Circle size is xG and colour is the outcome.&lt;/p&gt;
 
 &lt;h2 id=&quot;the-season-in-numbers&quot;&gt;The Season in Numbers&lt;/h2&gt;
 
@@ -52,15 +51,15 @@
   &lt;/tbody&gt;
 &lt;/table&gt;
 
-&lt;p&gt;Replaying every game’s shots at their xG gives us about 19.7 expected points. We took 27. That gap is the whole story of this post.&lt;/p&gt;
+&lt;p&gt;Replaying every game’s shots at their xG gives us about 19.7 expected points. We took 27.&lt;/p&gt;
 
 &lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/otu2026/cumulative_goals_vs_xg.png&quot; alt=&quot;Cumulative goals vs xG&quot; /&gt;&lt;/p&gt;
 
 &lt;p&gt;Solid lines are goals, dashed lines are xG. Our gap opened from game 3, reached about +7 by game 8, and held there for the rest of the season.&lt;/p&gt;
 
-&lt;h2 id=&quot;the-defence-did-its-job&quot;&gt;The Defence Did Its Job&lt;/h2&gt;
+&lt;h2 id=&quot;the-defense-did-its-job&quot;&gt;The Defense Did Its Job&lt;/h2&gt;
 
-&lt;p&gt;The defensive numbers are genuinely good.&lt;/p&gt;
+&lt;p&gt;The defensive numbers are good.&lt;/p&gt;
 
 &lt;ul&gt;
   &lt;li&gt;Opponents took 74% of their non-penalty shots from 18 yards or further, and more than half from 25+.&lt;/li&gt;
@@ -70,7 +69,8 @@
   &lt;li&gt;They got 2 shots from corners all season.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;The xG we did concede was concentrated in a few avoidable moments. Penalties and shots after poor clearances made up 3.6 of opponents’ 14.1 xG, about a quarter, and led to 3 of the 16 goals against.&lt;/p&gt;
+&lt;p&gt;The xG we did concede was concentrated in a few avoidable moments. 
+First game of the season with an unprepared performance vs a fast attacking and aggressive Trent team saw us concede 3 big chances alone. Penalties made up 2.28 xG, with a rebound goal from a pen at 0.33. Combining the penalties and poor first game performance 4.10 xG out of our opponent’s 14.1 xG and 6 goals of their 16 can be chalked up to a handful of bad moments. 6 big chances conceded across 13 games (removing the 3 in first 4-0 loss) is a great defensive achievment and leads me to the conclusion that the defense was doing a good job.&lt;/p&gt;
 
 &lt;!-- Clip: a sequence where the back line forces a team wide and the shot ends up coming from 25+ yards. --&gt;
 &lt;!--
@@ -81,7 +81,7 @@
 
 &lt;!-- Clip or screenshot: one of the clearance shots against, to show how fixable these are. --&gt;
 
-&lt;p&gt;It wasn’t airtight every week. Opponents created 1.3+ xG in 6 of the 14 games (Trent, UofT, Laurentian, TMU, Carleton and Queen’s). But overall, if a team is taking most of its shots from 25 yards, we are doing our job.&lt;/p&gt;
+&lt;p&gt;Opponents created 1.3+ xG in 6 of the 14 games (Trent, UofT, Laurentian, TMU, Carleton and Queen’s). UofT game had 2 penalties which is very uncommon, and the trent game was uncharacteristically bad (worst game of season, credits to Trent). The kind of mistakes you learn from and without those two we only conceded high xG in 4 out of 14 games. With a consistent attack that achieves 2+ xG per game, the defensive numbers are set up to allow a team to win many games.&lt;/p&gt;
 
 &lt;h2 id=&quot;the-attack-lived-on-hard-shots&quot;&gt;The Attack Lived on Hard Shots&lt;/h2&gt;
 
@@ -97,7 +97,13 @@
   &lt;li&gt;We finished under 1.0 xG in 8 of our 14 games.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;Some of that finishing is real skill, and some of it is the model. It was trained on professional shots, where keepers save more, so it probably underrates finishing at the OUA level a bit. But scoring 11 goals from 3.3 xG of long-range shots is not something to build a season around.&lt;/p&gt;
+&lt;p&gt;Some of that finishing is real skill, and some of it is the model. It was trained on professional shots, where keepers save more, so it probably underrates finishing at the OUA level a bit. But regardless, there are some points worth discussing.&lt;/p&gt;
+
+&lt;p&gt;First, 11 of our goals, almost half, came from an xG of 3.3. Although, a few can be attributed to skillful finishing, a lot can be considered luck and potentially hard to sustain. It’s also worth mentioning that our team and coaches put a massive emphasis on being clinical in critical moment’s and I wonder how this mindset affects our overperfomance of xG.&lt;/p&gt;
+
+&lt;p&gt;Second, we averaged 3 shots a game from inside 12 yards. ONE in four result in a goal. This is THE stand out point to me. Double our chances from within 12 yards and we should double our goals. This is a measurable and attainable goal to shoot for.&lt;/p&gt;
+
+&lt;p&gt;Last, we finished under 1.0 xG in 8 of our 14 games. This is alarming because a good defense is partly wasted if a team is not creating enough quality chances, and relying on elite finishing or low probability chances to score goals.&lt;/p&gt;
 
 &lt;!-- Clip: one of the long-range goals. Frame it honestly: a great finish, but a rare one. --&gt;
 
@@ -154,15 +160,7 @@
   &lt;/tbody&gt;
 &lt;/table&gt;
 
-&lt;p&gt;7 of our 24 goals came from set pieces. Two of those were free kicks worth 0.12 xG combined, which are great moments but not repeatable ones.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-shots-we-didnt-take&quot;&gt;The Shots We Didn’t Take&lt;/h2&gt;
-
-&lt;p&gt;The numbers tell us where our shots came from. They can’t tell us what else was on when we took them. This is where film helps.&lt;/p&gt;
-
-&lt;!-- Clip: a shot from distance with a teammate open in the box. --&gt;
-
-&lt;!-- Clip: a cut-back that was available but not played. --&gt;
+&lt;p&gt;7 of our 24 goals came from set pieces. Two of those were free kicks worth 0.12 xG combined. The numbers may be skewed down since I did not seperate set piece shots in the model training, so it is likely they were worth more. Either way it is clear set piece’s are an important part of our identity and we are good at them.&lt;/p&gt;
 
 &lt;h3 id=&quot;example-at-laurentian&quot;&gt;Example: at Laurentian&lt;/h3&gt;
 
@@ -181,7 +179,7 @@
   &lt;li&gt;&lt;strong&gt;Cut-backs over early crosses.&lt;/strong&gt; A pull-back to the penalty spot is one of the highest-value passes in the game.&lt;/li&gt;
   &lt;li&gt;&lt;strong&gt;Set a bar for long shots.&lt;/strong&gt; Not “never shoot from distance”, but a shared idea of when a 25-yard shot is a good choice and when it is a wasted possession.&lt;/li&gt;
   &lt;li&gt;&lt;strong&gt;Clean up clearances and penalties.&lt;/strong&gt; A quarter of the xG we conceded came from these. They are the cheapest gains on the defensive side.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Track one number.&lt;/strong&gt; Shots from inside 12 yards per game. We were around 3 this season. Getting that to 4 or 5 would matter more than anything else here.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Track one number.&lt;/strong&gt; Shots from inside 12 yards per game. We were around 3 this season. Getting that to 5 or 6 would matter more than anything else here.&lt;/li&gt;
 &lt;/ol&gt;
 
 &lt;h2 id=&quot;caveats&quot;&gt;Caveats&lt;/h2&gt;
@@ -193,11 +191,11 @@
   &lt;li&gt;Rebounds count as separate shots, which slightly inflates xG in scrambles.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h2 id=&quot;whats-next&quot;&gt;What’s Next&lt;/h2&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
 
-&lt;p&gt;Next season I want to tag passes and build-up as well as shots, so I can see how we get into good positions and not just where we shoot from. With more data I can also start adjusting the model to the OUA level instead of relying on professional shots.&lt;/p&gt;
+&lt;p&gt;As always, if you made it this far I appreciate you for reading along. I had a lot of fun putting this together and think it is a beneficial reflection on the season highlighting what we are doing well while giving direction and concrete goals to work towards next season.&lt;/p&gt;
 
-&lt;p&gt;If you have any questions or ideas, feel free to reach out.&lt;/p&gt;</content><author><name></name></author><category term="football" /><category term="data" /><category term="xg" /><category term="otu" /><summary type="html">For the past 2 seasons I have been one of the Assistant Coaches for the Ontario Tech Men’s Varsity Soccer team. It’s been an awesome experience and have learned a lot from some great coaches and people. We finished the 2026 regular season 7-3-2 securing a first round playoff bye. We won our quarter final and ended the season in the semis, with a narrow loss in penalties. We scored 24 goals and conceded 16. Coming off a rebuild year, this was a successful season, however in a competitive environment like the OUA, you must always look for ways to build and improve. I manually tagged every shot from this year, 323 of them, and ran them through my own expected goals (xG) model. We tallied 16.87 xG to our opponent’s 14.10, yet we scored 24. That is 7.1 more goals than our chances were worth.</summary></entry><entry><title type="html">FPL GW12: Trends, Underlying Numbers and the Run to Christmas</title><link href="http://localhost:4000/blog/2026/11/26/fpl-gw12.html" rel="alternate" type="text/html" title="FPL GW12: Trends, Underlying Numbers and the Run to Christmas" /><published>2026-11-26T00:00:00-05:00</published><updated>2026-11-26T00:00:00-05:00</updated><id>http://localhost:4000/blog/2026/11/26/fpl-gw12</id><content type="html" xml:base="http://localhost:4000/blog/2026/11/26/fpl-gw12.html">&lt;!-- Intro --&gt;
+&lt;p&gt;If you have any questions or ideas, feel free to reach out. @jacksears.bsky.social&lt;/p&gt;</content><author><name></name></author><category term="football" /><category term="data" /><category term="xg" /><category term="otu" /><summary type="html">For the past 2 seasons I have been one of the Assistant Coaches for the Ontario Tech Men’s Varsity Soccer team. It’s been an awesome experience and I have learned a lot from some great coaches and people. We finished the 2026 regular season 7-3-2 securing a first round playoff bye. We won our quarter final and ended the season in the semis, with a narrow loss in penalties. We scored 24 goals and conceded 16. Coming off a rebuild year, this was a successful season, however in a competitive environment like the OUA, you must always look for ways to build and improve. I manually tagged every shot from this year, 323 of them, and ran them through my own expected goals (xG) model. We tallied 16.87 xG to our opponent’s 14.10, yet we scored 24. That is 7.1 more goals than our chances were worth.</summary></entry><entry><title type="html">FPL GW12: Trends, Underlying Numbers and the Run to Christmas</title><link href="http://localhost:4000/blog/2026/11/26/fpl-gw12.html" rel="alternate" type="text/html" title="FPL GW12: Trends, Underlying Numbers and the Run to Christmas" /><published>2026-11-26T00:00:00-05:00</published><updated>2026-11-26T00:00:00-05:00</updated><id>http://localhost:4000/blog/2026/11/26/fpl-gw12</id><content type="html" xml:base="http://localhost:4000/blog/2026/11/26/fpl-gw12.html">&lt;!-- Intro --&gt;
 &lt;p&gt;A quick look at last week before we get into the good stuff.&lt;/p&gt;
 
 &lt;p&gt;&lt;img src=&quot;https://jack-sears.github.io/blog/assets/images/fplgw12/fplgw11points.png&quot; alt=&quot;points&quot; /&gt;&lt;/p&gt;

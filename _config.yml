@@ -24,7 +24,7 @@ description: A blog where I post about the projects and ideas I have been workin
   
 baseurl: "/blog" # the subpath of your site, e.g. /blog
 url: "https://jack-sears.github.io" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: jacksears_
+bluesky_username: jacksears.bsky.social
 github_username:  jack-sears
 
 # Build settings
